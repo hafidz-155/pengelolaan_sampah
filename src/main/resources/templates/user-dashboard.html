@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>User Dashboard</title>
+
+    <style>
+        body{
+            font-family: Arial;
+            margin:40px;
+        }
+
+        table{
+            width:100%;
+            border-collapse: collapse;
+            margin-top:20px;
+        }
+
+        table, th, td{
+            border:1px solid black;
+            padding:10px;
+        }
+
+        input{
+            padding:8px;
+            margin:5px;
+        }
+
+        button{
+            padding:8px 15px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Dashboard User</h1>
+
+<a href="/logout">Logout</a>
+
+<h2>Tambah Sampah</h2>
+
+<form action="/user/tambah" method="post">
+
+    <input type="text" name="namaSampah" placeholder="Nama Sampah" required>
+
+    <input type="text" name="jenis" placeholder="Jenis Sampah" required>
+
+    <input type="number" step="0.1" name="berat" placeholder="Berat (kg)" required>
+
+    <button type="submit">
+        Tambah
+    </button>
+
+</form>
+
+<h2>Data Sampah</h2>
+
+<table>
+
+    <tr>
+        <th>ID</th>
+        <th>Nama</th>
+        <th>Jenis</th>
+        <th>Berat</th>
+        <th>Tanggal</th>
+        <th>Aksi</th>
+    </tr>
+
+    <tr th:each="s : ${listSampah}">
+        <td th:text="${s.id}"></td>
+        <td th:text="${s.namaSampah}"></td>
+        <td th:text="${s.jenis}"></td>
+        <td th:text="${s.berat}"></td>
+        <td th:text="${s.tanggal}"></td>
+
+        <td>
+            <a th:href="@{/user/hapus/{id}(id=${s.id})}">
+                Hapus
+            </a>
+        </td>
+    </tr>
+
+</table>
+
+</body>
+</html>
